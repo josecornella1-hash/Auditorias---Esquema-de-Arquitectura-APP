@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Arquitectura del Sistema de IA para Auditorías</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #00B4D8;
+            font-weight: bold;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .pillar {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-align: center;
+            font-weight: 600;
+            color: white;
+            padding: 1rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="text-[#03045E]">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0077B6] mb-2">Arquitectura del Sistema de IA</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">Una visualización del flujo de datos y componentes clave para el análisis inteligente de Auditorías de Calidad y SST.</p>
+        </header>
+
+        <main class="space-y-12">
+
+            <section class="card p-6">
+                <h2 class="text-2xl font-bold text-center mb-6 text-[#0077B6]">Vista General de la Arquitectura</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-4xl mx-auto">La arquitectura está organizada en capas horizontales que gestionan el flujo de datos y pilares verticales que proporcionan soporte esencial en todo el sistema, garantizando un funcionamiento seguro, observable y persistente.</p>
+                <div class="flex flex-col md:flex-row items-stretch justify-center gap-4">
+
+                    <div class="pillar bg-[#0077B6]">Seguridad y Gobierno</div>
+
+                    <div class="flex-grow space-y-4">
+                        <div class="card p-4 border border-gray-200">
+                            <h3 class="font-bold text-lg text-center">1. Capa de Ingesta de Datos</h3>
+                        </div>
+                        <div class="text-center flow-arrow">&darr;</div>
+                        <div class="card p-4 border border-gray-200">
+                            <h3 class="font-bold text-lg text-center">2. Capa de Procesamiento y Enriquecimiento (IA)</h3>
+                        </div>
+                        <div class="text-center flow-arrow">&darr;</div>
+                        <div class="card p-4 border border-gray-200">
+                            <h3 class="font-bold text-lg text-center">3. Capa de Orquestación y Lógica de Negocio</h3>
+                        </div>
+                        <div class="text-center flow-arrow">&darr;</div>
+                        <div class="card p-4 border border-gray-200">
+                            <h3 class="font-bold text-lg text-center">4. Capa de Exposición y Consumo</h3>
+                        </div>
+                    </div>
+
+                    <div class="pillar bg-[#0077B6]">Monitoreo y Observabilidad</div>
+                </div>
+                 <div class="text-center flow-arrow mt-4">&darr;</div>
+                 <div class="card p-4 border border-gray-200 max-w-md mx-auto mt-4">
+                    <h3 class="font-bold text-lg text-center">Capa de Persistencia de Datos</h3>
+                </div>
+            </section>
+
+            <section id="ingestion" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-[#0077B6] mb-4">1. Capa de Ingesta de Datos</h2>
+                    <p class="text-gray-600 mb-4">El sistema recolecta datos crudos de una variedad de fuentes. Esta diversidad es clave para obtener una visión completa de las operaciones. Los datos se almacenan en el Data Lake y se notifica su llegada a través de un Bus de Eventos.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><b>Formularios y Documentos:</b> Auditorías capturadas con DataScope.</li>
+                        <li><b>Sistemas Centrales:</b> APIs de ERP, WMS, TMS & HR.</li>
+                        <li><b>Dispositivos y Logs:</b> Sensores IoT y logs de maquinaria.</li>
+                    </ul>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-center mb-4">Composición de Fuentes de Datos</h3>
+                    <p class="text-center text-gray-600 mb-4 text-sm">Visualización de la proporción de datos ingeridos por tipo de fuente (datos de ejemplo).</p>
+                    <div class="chart-container">
+                        <canvas id="dataSourcesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="processing" class="card p-6">
+                <h2 class="text-2xl font-bold text-[#0077B6] mb-2 text-center">2. Capa de Procesamiento y Enriquecimiento (IA)</h2>
+                <p class="text-gray-600 mb-8 text-center max-w-3xl mx-auto">Aquí es donde los datos crudos se transforman en conocimiento. El Núcleo de IA utiliza Procesamiento de Lenguaje Natural (NLP) y Machine Learning (ML) para limpiar, clasificar y predecir, enviando los resultados al Data Warehouse.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3 text-[#00B4D8]">Servicio de NLP/LLM (Análisis de Texto)</h3>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Clasificación de Severidad (Leve, Grave, Crítico)</li>
+                            <li>Extracción de Entidades (Personas, equipos, normativas)</li>
+                            <li>Análisis de Causa Raíz</li>
+                            <li>Generación de Resúmenes de informes</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3 text-[#00B4D8]">Servicio de Machine Learning (Análisis de Patrones)</h3>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Detección de Anomalías en datos de sensores</li>
+                            <li>Modelado Predictivo de Riesgos</li>
+                            <li>Agrupamiento (Clustering) de hallazgos recurrentes</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="orchestration" class="card p-6">
+                 <h2 class="text-2xl font-bold text-[#0077B6] mb-2 text-center">3. Capa de Orquestación y Lógica de Negocio</h2>
+                 <p class="text-gray-600 mb-8 text-center max-w-3xl mx-auto">Esta capa aplica las reglas del negocio y coordina los flujos de trabajo. Actúa como el cerebro operativo, asegurando que los hallazgos de la IA se evalúen contra las normativas y se utilicen para mejorar procesos futuros.</p>
+                 <div class="flex flex-col md:flex-row justify-around items-center text-center gap-6">
+                    <div class="p-4 rounded-lg border-2 border-dashed border-[#90E0EF] w-full md:w-1/3">
+                        <div class="text-4xl mb-2">📋</div>
+                        <h3 class="font-semibold text-lg">Motor de Reglas Normativas</h3>
+                        <p class="text-sm">Evalúa hallazgos contra leyes, ISO, IRAM y políticas internas.</p>
+                    </div>
+                     <div class="text-2xl font-bold text-[#00B4D8] hidden md:block">&rarr;</div>
+                     <div class="text-2xl font-bold text-[#00B4D8] md:hidden">&darr;</div>
+                    <div class="p-4 rounded-lg border-2 border-dashed border-[#90E0EF] w-full md:w-1/3">
+                        <div class="text-4xl mb-2">⚙️</div>
+                        <h3 class="font-semibold text-lg">Orquestador de Flujos</h3>
+                        <p class="text-sm">Coordina tareas secuenciales: OCR &rarr; NLP &rarr; Reglas.</p>
+                    </div>
+                     <div class="text-2xl font-bold text-[#00B4D8] hidden md:block">&rarr;</div>
+                     <div class="text-2xl font-bold text-[#00B4D8] md:hidden">&darr;</div>
+                    <div class="p-4 rounded-lg border-2 border-dashed border-[#90E0EF] w-full md:w-1/3">
+                        <div class="text-4xl mb-2">📝</div>
+                        <h3 class="font-semibold text-lg">Generador de Checklists Dinámicos</h3>
+                        <p class="text-sm">Usa predicciones de IA para priorizar puntos en futuras auditorías.</p>
+                    </div>
+                 </div>
+            </section>
+
+            <section id="consumption" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                 <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-[#0077B6] mb-4">4. Capa de Exposición y Consumo</h2>
+                    <p class="text-gray-600">Es la capa final donde el valor generado se entrega a los usuarios. A través de un API Gateway seguro, se exponen dashboards, notificaciones y la aplicación principal para que los gestores y auditores puedan actuar sobre la información.</p>
+                     <ul class="mt-4 list-disc list-inside space-y-2 text-gray-700">
+                        <li><b>Servicio de Notificaciones:</b> Alertas inteligentes vía Teams, Email, WhatsApp.</li>
+                        <li><b>Servicio de BI y Métricas:</b> Dashboards en tiempo real y KPIs.</li>
+                        <li><b>Aplicación de Usuario:</b> Interfaz web/móvil para interacción.</li>
+                    </ul>
+                </div>
+                <div class="card p-6">
+                     <h3 class="text-xl font-semibold text-center mb-4">KPIs de Riesgo y Calidad (Ejemplo)</h3>
+                     <p class="text-center text-gray-600 mb-4 text-sm">Seguimiento de métricas clave para la mejora continua.</p>
+                     <div class="chart-container h-80 md:h-96">
+                        <canvas id="kpiChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="foundations" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-[#0077B6] mb-4">Fundamentos: Persistencia de Datos</h2>
+                    <p class="text-gray-600 mb-6">Una estrategia de almacenamiento escalonada es crucial para manejar diferentes tipos de datos de manera eficiente.</p>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <h4 class="font-semibold">Data Lake</h4>
+                            <p class="text-sm text-gray-600">Almacena grandes volúmenes de datos crudos (PDFs, logs, JSONs).</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <h4 class="font-semibold">Data Warehouse</h4>
+                            <p class="text-sm text-gray-600">Guarda datos procesados y estructurados para análisis y BI.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <h4 class="font-semibold">Base de Conocimiento/Vectores</h4>
+                            <p class="text-sm text-gray-600">Contiene embeddings de texto para búsquedas semánticas y LLMs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-[#0077B6] mb-4">Fundamentos: Componentes Transversales</h2>
+                    <p class="text-gray-600 mb-6">Estos pilares no son parte del flujo, sino que dan soporte continuo a toda la arquitectura.</p>
+                    <div class="space-y-4">
+                       <div class="p-3 bg-cyan-50 rounded-lg">
+                            <h4 class="font-semibold">Seguridad y Gobierno</h4>
+                            <p class="text-sm text-gray-600">Control de acceso (RBAC), cifrado, trazabilidad y logs de auditoría.</p>
+                        </div>
+                         <div class="p-3 bg-cyan-50 rounded-lg">
+                            <h4 class="font-semibold">Monitoreo y Observabilidad</h4>
+                            <p class="text-sm text-gray-600">Supervisión de infraestructura, rendimiento de modelos (MLOps) y logging centralizado.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        function wrapLabel(label, maxWidth = 16) {
+            if (label.length <= maxWidth) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const dataSourcesCtx = document.getElementById('dataSourcesChart').getContext('2d');
+        new Chart(dataSourcesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Formularios y Documentos', 'Sistemas Centrales', 'Dispositivos y Logs (IoT)'],
+                datasets: [{
+                    label: 'Fuentes de Datos',
+                    data: [55, 30, 15],
+                    backgroundColor: ['#0077B6', '#00B4D8', '#90E0EF'],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: tooltipCallback.plugins
+            }
+        });
+        
+        const originalKpiLabels = ['Tiempo de Resolución de No Conformidades', 'Tasa de Recurrencia de Hallazgos', 'Índice de Riesgo Predictivo'];
+        const wrappedKpiLabels = originalKpiLabels.map(label => wrapLabel(label));
+        const kpiCtx = document.getElementById('kpiChart').getContext('2d');
+        new Chart(kpiCtx, {
+            type: 'bar',
+            data: {
+                labels: wrappedKpiLabels,
+                datasets: [{
+                    label: 'Valor Actual',
+                    data: [4.5, 12, 78],
+                    backgroundColor: '#0077B6',
+                    borderColor: '#0077B6',
+                    borderWidth: 1
+                }, {
+                    label: 'Objetivo',
+                    data: [3.0, 10, 85],
+                    backgroundColor: '#90E0EF',
+                    borderColor: '#90E0EF',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                ...tooltipCallback
+            }
+        });
+    </script>
+</body>
+</html>
